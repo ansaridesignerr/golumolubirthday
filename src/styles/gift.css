@@ -1,0 +1,18 @@
+.gift{background:var(--cream);padding:62px 20px 90px}
+.gift-btn{all:unset;cursor:pointer;display:block;margin:26px auto 0}
+.gift-btn:focus-visible{outline:2px dashed var(--burg);outline-offset:8px;border-radius:10px}
+.gift-stage{position:relative;width:min(420px,88vw);aspect-ratio:1/1.02;margin:0 auto}
+.gift-box{position:absolute;left:0;bottom:0;width:100%;z-index:2;transform-origin:50% 90%;user-select:none;animation:bob 3.4s ease-in-out infinite;transition:transform .5s,opacity .4s .1s}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+.gift-btn:not(.open):hover .gift-box{transform:scale(1.03)}
+.gift-bucket{position:absolute;left:5%;bottom:0;width:90%;z-index:1;opacity:0;transform:translateY(28%) scale(.15);transform-origin:50% 100%;user-select:none;transition:transform .5s,opacity .3s;filter:drop-shadow(0 12px 14px rgba(80,40,50,.25))}
+.gift-btn.open .gift-box{animation:shake .55s ease;opacity:0;transform:translateY(40px) scale(.85);transition:transform .6s .5s,opacity .5s .5s}
+.gift-btn.open .gift-bucket{opacity:1;transform:none;transition:transform 1.05s cubic-bezier(.34,1.56,.64,1) .45s,opacity .4s .45s}
+@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-7deg)}35%{transform:rotate(6deg)}55%{transform:rotate(-5deg)}75%{transform:rotate(3deg)}}
+.sparks{position:absolute;left:50%;top:42%;z-index:3;pointer-events:none}
+.sparks i{position:absolute;width:9px;height:9px;margin:-4px;border-radius:50%;opacity:0;animation:burst 1.2s ease-out .55s forwards}
+@keyframes burst{from{transform:rotate(var(--a)) translateX(0);opacity:1}to{transform:rotate(var(--a)) translateX(var(--d));opacity:0}}
+.gift-note{max-width:440px;min-height:130px;margin:22px auto 0;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.gift-note.show{opacity:1;transform:none;transition:opacity .9s 1.3s,transform .9s 1.3s}
+.gift-note h3{font-size:32px;font-weight:600;line-height:1;color:var(--burg);margin-bottom:8px}
+.gift-note p{font:italic 500 16px/1.5 var(--serif);color:#5a3a48}

@@ -1,0 +1,27 @@
+.surprise{background:var(--plum);padding:60px 0 40px;color:#fbf1e4}
+.strip{position:relative;display:flex;gap:14px;overflow-x:auto;padding:34px 12px 10px;margin-top:24px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip .line{position:absolute;left:0;right:0;top:36px;height:2px;background:#b99c86}
+.mini{position:relative;flex:0 0 clamp(132px,13vw,175px);transform:none;padding:6px 6px 0;background:#d7d3d6}
+.mini figcaption{font-size:15px;min-height:42px;color:var(--burg);transform:none;padding-top:6px}
+.mini .tape{top:-30px;width:8px;height:24px;margin-left:-4px;background:#b08a5e;border-radius:1px}
+.mini:hover{transform:translateY(-4px)}
+@media(min-width:1100px){.strip{padding:34px 0 10px;gap:14px;justify-content:center}}
+.cake-wrap{position:relative;width:min(340px,86vw);margin:48px auto 0}
+.final-cake{width:100%;filter:drop-shadow(0 0 28px rgba(255,200,120,.18))}
+.wish-btn{margin-top:30px;background:var(--rose);color:var(--burg);border:0;border-radius:999px;padding:11px 26px;font:600 15px var(--serif);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.wish-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(232,174,190,.4)}.wish-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hint{font-size:12px;color:#cbbfd0;margin-top:12px}
+.wish-msg{color:#f8d9e1;font-size:28px;margin:20px 20px 0;animation:fade 1s 1.2s both}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.surprise .end{color:#fbf1e4;font-size:26px;font-style:italic;margin-top:50px}
+.made{font-size:10px;letter-spacing:.2em;color:#8c7b92;margin-top:10px}
+.confetti{position:absolute;inset:-60px -140px 0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:0;width:8px;height:12px;border-radius:2px;opacity:0;animation:fall 2.4s ease-in both}
+@keyframes fall{0%{opacity:0;transform:translate(0,-10px) rotate(0)}8%{opacity:1}100%{transform:translate(var(--dx),420px) rotate(var(--r));opacity:0}}
+.final-cake{position:relative;z-index:1}
+.strip-wrap{position:relative;padding-top:70px;margin-top:6px}
+.strip-wrap .strip{margin-top:0}
+.blow{aspect-ratio:360/358;background-repeat:no-repeat;background-size:1200% 100%;background-position:0% 0}
+.blow.play{animation:blowanim 1.6s steps(11) forwards}
+@keyframes blowanim{from{background-position:0% 0}to{background-position:100% 0}}
+.wish-btn:disabled{opacity:.65;cursor:default;transform:none;box-shadow:none}

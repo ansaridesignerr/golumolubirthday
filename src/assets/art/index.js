@@ -1,0 +1,11 @@
+import bearRibbon from './bear-ribbon.webp'
+import bearCute from './bear-cute.webp'
+import bearsHug from './bears-hug.webp'
+import bearPink from './bear-pink.webp'
+import bearPlane from './bear-plane.webp'
+import bearCake from './bear-cake.webp'
+import kittenBow from './kitten-bow.webp'
+import catWhiskers from './cat-whiskers.webp'
+import catHeart from './cat-heart.webp'
+import catPeace from './cat-peace.webp'
+export { bearRibbon, bearCute, bearsHug, bearPink, bearPlane, bearCake, kittenBow, catWhiskers, catHeart, catPeace }

@@ -1,0 +1,11 @@
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App.jsx'
+import './styles/global.css'
+import './styles/hero.css'
+import './styles/memories.css'
+import './styles/gift.css'
+import './styles/letter.css'
+import './styles/surprise.css'
+import './styles/music.css'
+createRoot(document.getElementById('root')).render(<App />)
