@@ -22,6 +22,4 @@
 .strip-wrap{position:relative;padding-top:70px;margin-top:6px}
 .strip-wrap .strip{margin-top:0}
 .blow{aspect-ratio:360/358;background-repeat:no-repeat;background-size:1200% 100%;background-position:0% 0}
-.blow.play{animation:blowanim 1.6s steps(11) forwards}
-@keyframes blowanim{from{background-position:0% 0}to{background-position:100% 0}}
 .wish-btn:disabled{opacity:.65;cursor:default;transform:none;box-shadow:none}

@@ -10,12 +10,18 @@ export default function FinalSurprise() {
   const [done, setDone] = useState(false)
   const [burst, setBurst] = useState(0)
   const [playing, setPlaying] = useState(false)
-  const timer = useRef()
-  useEffect(() => () => clearTimeout(timer.current), [])
-  // Each wish remounts the cake (new key), so the blow-out always replays from the first frame, exactly once.
+  const [frame, setFrame] = useState(0) // which of the 12 frames of the blow-out is showing
+  const timer = useRef(), stepper = useRef()
+  useEffect(() => { const i = new Image(); i.src = sprite }, [])
+  useEffect(() => () => { clearTimeout(timer.current); clearInterval(stepper.current) }, [])
+  // The animation is stepped frame by frame in JavaScript (not CSS), so it plays on every device,
+  // even phones that have 'remove animations' / 'reduce motion' turned on.
   const wish = () => {
     if (playing) return
-    setDone(true); setBurst(b => b + 1); setPlaying(true)
+    setDone(true); setBurst(b => b + 1); setPlaying(true); setFrame(0)
+    let f = 0
+    clearInterval(stepper.current)
+    stepper.current = setInterval(() => { f += 1; setFrame(f); if (f >= 11) clearInterval(stepper.current) }, 145)
     clearTimeout(timer.current); timer.current = setTimeout(() => setPlaying(false), 1900)
   }
   return (
@@ -27,7 +33,7 @@ export default function FinalSurprise() {
         {caps.map((c, i) => <Polaroid key={i} tape art={scenes[ART[i]]()} caption={c} idx={i + 1} rotate={0} className="mini" />)}
       </div></div>
       <div className="cake-wrap">
-        <div key={`cake-${burst}`} className={`final-cake blow ${burst > 0 ? 'play' : ''}`} style={{ backgroundImage: `url(${sprite})` }} role="img" aria-label={done ? 'She blows out the birthday candles' : 'A girl with a birthday cake and lit candles'} />
+        <div className="final-cake blow" style={{ backgroundImage: `url(${sprite})`, backgroundPosition: `${(frame / 11) * 100}% 0` }} role="img" aria-label={done ? 'She blows out the birthday candles' : 'A girl with a birthday cake and lit candles'} />
         {done && <div className="confetti" key={`confetti-${burst}`} aria-hidden>{Array.from({ length: 46 }).map((_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, background: colors[i % 5], animationDelay: `${0.8 + (i % 9) * 0.07}s`, '--dx': `${((i * 53) % 120) - 60}px`, '--r': `${(i * 47) % 360}deg` }} />)}</div>}
       </div>
       <button className="wish-btn" onClick={wish} disabled={playing}>{done ? 'Make another wish' : 'Make a wish'}</button>

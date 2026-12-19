@@ -24,7 +24,7 @@ section{position:relative;overflow:hidden;text-align:center}
 .sticker.bubble{border-radius:16px;width:80px;height:50px}
 .float{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{translate:0 -7px}}
 @media(max-width:700px){.sticker{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.float,.art.float,.flower-border,.gift-box,.music-btn,.music-btn svg{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
 .art{position:absolute;pointer-events:none;user-select:none;z-index:3;height:auto;filter:drop-shadow(0 6px 8px rgba(80,50,60,.2))}
 .art.float{animation:fl 6s ease-in-out infinite}
 .art-static{position:relative}
